@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON TWIN — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo">NEON<span>TWIN</span></div>
+      <div id="tagline">SPOT THE DIFFERENCE</div>
+    </div>
+    <div id="level-box">
+      <div id="level-name">NEON HARBOR DUSK</div>
+      <div id="level-sub">Level 1 of 4 · Sunset over the lantern pier</div>
+    </div>
+    <div class="stat" id="found-stat">
+      <div class="stat-label">FOUND</div>
+      <div class="stat-value"><span id="found-count">0</span><span class="stat-total"> / <span id="found-total">8</span></span></div>
+      <div id="left-line"><span id="left-count">8</span> LEFT</div>
+    </div>
+    <div class="stat" id="score-stat">
+      <div class="stat-label">SCORE</div>
+      <div class="stat-value" id="score-value">0</div>
+      <div id="combo-line">COMBO ×1</div>
+    </div>
+    <div class="stat" id="time-stat">
+      <div class="stat-label">TIME</div>
+      <div class="stat-value" id="time-value">3:00</div>
+      <div id="time-bar"><div id="time-fill"></div></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="hint-btn" type="button" title="Hint (H)">💡 HINT <span id="hint-count">×3</span></button>
+      <button id="zoom-btn" type="button" title="Magnifier (Z)">🔍 ZOOM</button>
+      <button id="pause-btn" type="button" title="Pause (P)">⏸</button>
+      <button id="sound-btn" type="button" title="Sound (M)">🔊</button>
+    </div>
+  </header>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-dot pink"></span>ORIGINAL</figcaption>
+      <div class="canvas-wrap">
+        <canvas class="scene" width="560" height="420"></canvas>
+        <canvas class="fx" width="560" height="420"></canvas>
+      </div>
+    </figure>
+    <div id="versus">
+      <div id="vs-badge">VS</div>
+      <div id="pips"></div>
+      <div id="mistakes" title="Wrong clicks">✕ 0</div>
+    </div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-dot cyan"></span>THE TWIN</figcaption>
+      <div class="canvas-wrap">
+        <canvas class="scene" width="560" height="420"></canvas>
+        <canvas class="fx" width="560" height="420"></canvas>
+      </div>
+    </figure>
+    <div id="overlay" class="hidden">
+      <div id="overlay-card">
+        <div id="overlay-kicker">LEVEL CLEAR</div>
+        <h1 id="overlay-title">Sharp eyes!</h1>
+        <div id="overlay-stars">★★★</div>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-buttons">
+          <button id="overlay-main" type="button">NEXT LEVEL →</button>
+          <button id="overlay-replay" type="button">REPLAY</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </section>
+
+  <footer id="dock">
+    <div id="level-chips"></div>
+    <div id="message">Click a difference on either picture. Wrong clicks cost 5 seconds!</div>
+    <div id="keys">H hint · Z zoom · P pause · R restart · 1–4 level</div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
